@@ -51,7 +51,9 @@ Esto va a:
 - Ejecutar un bucle de críticas + refinamientos.
 - Cortar cuando la crítica diga exactamente APPROVED o cuando se alcance max_iterations.
 
-🗂 Estructura del proyecto
+## 🗂 Estructura del proyecto
+
+```bash
 refinement_project/
 │
 ├── agents/
@@ -65,6 +67,7 @@ refinement_project/
 ├── main.py
 ├── requirements.txt
 ├── .env
+```
 
 ## 🔧 Comandos útiles
 

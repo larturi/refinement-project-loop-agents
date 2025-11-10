@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from typing import Optional
 
 from dotenv import load_dotenv
@@ -9,6 +10,7 @@ from google.adk.runners import InMemoryRunner
 from workflows.story_refinement_loop import build_story_refinement_workflow
 
 
+ADK_APP_NAME = "agents"  # Must match underlying ADK agent module path to avoid warnings.
 STORY_AGENT_NAMES = {"InitialWriterAgent", "RefinerAgent"}
 
 
@@ -40,9 +42,10 @@ def _extract_final_story(events: list[Event], root_agent_name: str) -> Optional[
 
 async def main():
     load_dotenv()
+    logging.getLogger("google_genai.types").setLevel(logging.ERROR)
 
     system = build_story_refinement_workflow()
-    app = App(name="StoryRefinementApp", root_agent=system)
+    app = App(name=ADK_APP_NAME, root_agent=system)
     runner = InMemoryRunner(app=app)
 
     print("🚀 Running Story Refinement Loop...\n")
